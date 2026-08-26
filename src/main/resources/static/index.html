@@ -1,0 +1,2789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RescueNav | Emergency Command Center</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    #17343d 0%,
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 70%,
+                    #42181d 0%,
+                    transparent 30%
+                ),
+                #050d11;
+
+            color: #e8f1f2;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+           ========================= */
+
+        .navbar {
+
+            height: 70px;
+
+            background: rgba(4, 10, 13, 0.96);
+
+            border-bottom: 1px solid #263b41;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 35px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            color: #ff5252;
+        }
+
+
+        .logo span {
+
+            color: white;
+
+            font-size: 14px;
+
+            margin-left: 8px;
+        }
+
+
+        .system-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #69e88a;
+
+            font-size: 13px;
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #39d353;
+
+            box-shadow: 0 0 12px #39d353;
+        }
+
+
+        /* =========================
+           HERO
+           ========================= */
+
+        .hero {
+
+            padding: 38px 5%;
+
+            border-bottom: 1px solid #263b41;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(5,13,17,.98),
+                    rgba(10,25,30,.75),
+                    rgba(5,13,17,.98)
+                );
+        }
+
+
+        .hero small {
+
+            color: #ff5252;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 40px;
+
+            margin: 10px 0;
+        }
+
+
+        .hero p {
+
+            color: #9fb0b5;
+
+            max-width: 720px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           DASHBOARD
+           ========================= */
+
+        .dashboard {
+
+            width: 90%;
+
+            max-width: 1400px;
+
+            margin: 28px auto;
+        }
+
+
+        /* =========================
+           STATS
+           ========================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .stat {
+
+            background:
+                rgba(12, 25, 30, .95);
+
+            border: 1px solid #294047;
+
+            border-radius: 12px;
+
+            padding: 20px;
+        }
+
+
+        .stat-label {
+
+            color: #82969b;
+
+            font-size: 12px;
+
+            letter-spacing: .5px;
+        }
+
+
+        .stat-value {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin-top: 8px;
+        }
+
+
+        .red {
+            color: #ff5252;
+        }
+
+
+        .green {
+            color: #52e27a;
+        }
+
+
+        .blue {
+            color: #4fc3f7;
+        }
+
+
+        .yellow {
+            color: #ffd54f;
+        }
+
+
+        /* =========================
+           MAIN GRID
+           ========================= */
+
+        .main-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .panel {
+
+            background:
+                rgba(8, 20, 25, .96);
+
+            border: 1px solid #293e45;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+        }
+
+
+        .panel-header {
+
+            padding: 18px 20px;
+
+            border-bottom: 1px solid #293e45;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .panel-header h2 {
+
+            margin: 0;
+
+            font-size: 18px;
+        }
+
+
+        .map-status {
+
+            color: #52e27a;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           MAP
+           ========================= */
+
+        .map {
+
+            height: 560px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(31,55,61,.45) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(31,55,61,.45) 1px,
+                    transparent 1px
+                ),
+                #08161b;
+
+            background-size: 40px 40px;
+        }
+
+
+        .map::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 450px;
+
+            height: 450px;
+
+            border:
+                1px solid
+                rgba(76,175,80,.12);
+
+            border-radius: 50%;
+
+            left: 25%;
+
+            top: 8%;
+        }
+
+
+        .map::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 700px;
+
+            height: 700px;
+
+            border:
+                1px solid
+                rgba(76,175,80,.08);
+
+            border-radius: 50%;
+
+            left: 0;
+
+            top: -10%;
+        }
+
+
+        /* =========================
+           ROADS
+           ========================= */
+
+        .road {
+
+            position: absolute;
+
+            height: 5px;
+
+            background: #39d353;
+
+            box-shadow:
+                0 0 8px
+                rgba(57,211,83,.5);
+
+            transform-origin: left center;
+
+            border-radius: 5px;
+
+            z-index: 2;
+
+            transition: .4s;
+        }
+
+
+        .road.blocked {
+
+            background: #ff2020;
+
+            height: 9px;
+
+            box-shadow:
+                0 0 20px #ff2020;
+
+            animation:
+                dangerPulse .8s infinite;
+        }
+
+
+        .road.blocked::after {
+
+            content: "⚠ BLOCKED";
+
+            position: absolute;
+
+            top: -30px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            background: #c62828;
+
+            color: white;
+
+            padding: 5px 9px;
+
+            border-radius: 5px;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+
+        .road.safe-route {
+
+            background: #00ff88;
+
+            height: 9px;
+
+            box-shadow:
+                0 0 22px #00ff88;
+
+            z-index: 4;
+        }
+
+
+        @keyframes dangerPulse {
+
+            50% {
+                opacity: .45;
+            }
+
+        }
+
+
+        /* =========================
+           ROAD POSITIONS
+           ========================= */
+
+        #road15 {
+
+            width: 280px;
+
+            left: 17%;
+
+            top: 35%;
+
+            transform: rotate(5deg);
+        }
+
+
+        #road12 {
+
+            width: 190px;
+
+            left: 17%;
+
+            top: 35%;
+
+            transform: rotate(-38deg);
+        }
+
+
+        #road23 {
+
+            width: 190px;
+
+            left: 35%;
+
+            top: 20%;
+
+            transform: rotate(35deg);
+        }
+
+
+        #road25 {
+
+            width: 180px;
+
+            left: 35%;
+
+            top: 20%;
+
+            transform: rotate(15deg);
+        }
+
+
+        #road34 {
+
+            width: 210px;
+
+            left: 52%;
+
+            top: 32%;
+
+            transform: rotate(75deg);
+        }
+
+
+        #road54 {
+
+            width: 250px;
+
+            left: 48%;
+
+            top: 38%;
+
+            transform: rotate(50deg);
+        }
+
+
+        #road56 {
+
+            width: 220px;
+
+            left: 62%;
+
+            top: 40%;
+
+            transform: rotate(5deg);
+        }
+
+
+        #road64 {
+
+            width: 180px;
+
+            left: 72%;
+
+            top: 43%;
+
+            transform: rotate(115deg);
+        }
+
+
+        /* =========================
+           LOCATIONS
+           ========================= */
+
+        .location {
+
+            position: absolute;
+
+            width: 120px;
+
+            text-align: center;
+
+            z-index: 6;
+        }
+
+
+        .marker {
+
+            width: 48px;
+
+            height: 48px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 23px;
+
+            background: #10272d;
+
+            border:
+                2px solid
+                #4fc3f7;
+
+            box-shadow:
+                0 0 18px
+                rgba(79,195,247,.4);
+        }
+
+
+        .location-name {
+
+            margin-top: 7px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        .hospital {
+
+            left: 10%;
+
+            top: 28%;
+        }
+
+
+        .police {
+
+            left: 29%;
+
+            top: 13%;
+        }
+
+
+        .fire {
+
+            left: 48%;
+
+            top: 22%;
+        }
+
+
+        .city {
+
+            left: 42%;
+
+            top: 43%;
+        }
+
+
+        .relief {
+
+            left: 58%;
+
+            top: 60%;
+        }
+
+
+        .bus {
+
+            left: 76%;
+
+            top: 36%;
+        }
+
+
+        /* =========================
+           SIDE PANEL
+           ========================= */
+
+        .side-panel {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           EMERGENCY PANEL
+           ========================= */
+
+        .alert-panel {
+
+            background:
+                rgba(45, 15, 19, .96);
+
+            border:
+                1px solid
+                #70252d;
+
+            border-radius: 14px;
+
+            padding: 20px;
+        }
+
+
+        .alert-title {
+
+            color: #ff5252;
+
+            font-weight: bold;
+
+            font-size: 18px;
+        }
+
+
+        .alert-text {
+
+            margin-top: 12px;
+
+            line-height: 1.7;
+
+            color: #d8bfc2;
+        }
+
+
+        .simulate-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #c62828;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+
+        .simulate-btn:hover {
+
+            background: #e53935;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =========================
+           ROUTE
+           ========================= */
+
+        .route-card {
+
+            padding: 20px;
+        }
+
+
+        .route-card h3 {
+
+            margin-top: 0;
+        }
+
+
+        .route-display {
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            background: #0d2026;
+
+            border-radius: 8px;
+
+            border-left:
+                4px solid
+                #52e27a;
+
+            color: #a9eeb9;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           RESPONSE
+           ========================= */
+
+        .response-card {
+
+            padding: 20px;
+        }
+
+
+        .response-card h3 {
+
+            margin-top: 0;
+        }
+
+
+        #responseStatus {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            background: #24151a;
+
+            border-left:
+                4px solid
+                #52e27a;
+
+            border-radius: 6px;
+
+            color: #9ff0b4;
+
+            line-height: 1.6;
+        }
+
+
+        .response-action {
+
+            margin-top: 12px;
+
+            padding: 12px;
+
+            background: #0d2026;
+
+            border-left:
+                4px solid
+                #52e27a;
+
+            border-radius: 6px;
+
+            line-height: 1.8;
+
+            color: #a9eeb9;
+        }
+
+
+        /* =========================
+           CONTROLS
+           ========================= */
+
+        .controls {
+
+            padding: 20px;
+        }
+
+
+        .control-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        label {
+
+            display: block;
+
+            color: #91a5aa;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+
+        select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            background: #102127;
+
+            color: white;
+
+            border:
+                1px solid
+                #344b52;
+
+            border-radius: 7px;
+        }
+
+
+        /* =========================
+           INCIDENT HISTORY
+           ========================= */
+
+        .history {
+
+            margin-top: 20px;
+
+            padding: 20px;
+        }
+
+
+        .incident {
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            background: #101f24;
+
+            border-left:
+                3px solid
+                #ff5252;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+        }
+
+
+        .incident strong {
+
+            color: #ff5252;
+        }
+
+
+        .incident small {
+
+            color: #60777d;
+        }
+
+
+        /* =========================
+           FOOTER
+           ========================= */
+
+        footer {
+
+            margin-top: 40px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #63777c;
+
+            border-top:
+                1px solid
+                #203238;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media(max-width: 1000px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .main-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .hero h1 {
+
+                font-size: 28px;
+            }
+
+
+            .dashboard {
+
+                width: 94%;
+            }
+
+
+            .map {
+
+                height: 450px;
+            }
+
+
+            .navbar {
+
+                padding: 0 15px;
+            }
+
+
+            .logo span {
+
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+     ========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🚨 RescueNav
+
+        <span>
+            Emergency Command Center
+        </span>
+
+    </div>
+
+
+    <div class="system-status">
+
+        <div class="status-dot"></div>
+
+        SYSTEM ONLINE
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+     ========================= -->
+
+<section class="hero">
+
+    <small>
+        EMERGENCY RESPONSE NETWORK
+    </small>
+
+
+    <h1>
+        Disaster Rescue Navigation
+    </h1>
+
+
+    <p>
+
+        Detect road emergencies, monitor
+        changing road conditions, and
+        calculate the safest path for
+        rescue teams using graph algorithms.
+
+    </p>
+
+</section>
+
+
+<div class="dashboard">
+
+
+    <!-- =========================
+         STATISTICS
+         ========================= -->
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                EMERGENCY LOCATIONS
+            </div>
+
+            <div class="stat-value blue">
+                6
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                CONNECTED ROADS
+            </div>
+
+            <div class="stat-value green">
+                8
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                BLOCKED ROADS
+            </div>
+
+            <div
+                    class="stat-value red"
+                    id="blockedCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                NETWORK STATUS
+            </div>
+
+            <div
+                    class="stat-value green"
+                    id="networkStatus">
+
+                SAFE
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN GRID
+         ========================= -->
+
+    <div class="main-grid">
+
+
+        <!-- =========================
+             MAP
+             ========================= -->
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <h2>
+                    🗺️ Emergency Network Map
+                </h2>
+
+
+                <div class="map-status">
+
+                    ● LIVE NETWORK
+
+                </div>
+
+            </div>
+
+
+            <div class="map">
+
+
+                <!-- ROADS -->
+
+                <div
+                        class="road"
+                        id="road15">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road12">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road23">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road25">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road34">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road54">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road56">
+                </div>
+
+
+                <div
+                        class="road"
+                        id="road64">
+                </div>
+
+
+                <!-- LOCATIONS -->
+
+
+                <div class="location hospital">
+
+                    <div class="marker">
+                        🏥
+                    </div>
+
+                    <div class="location-name">
+                        Hospital
+                    </div>
+
+                </div>
+
+
+                <div class="location police">
+
+                    <div class="marker">
+                        🚓
+                    </div>
+
+                    <div class="location-name">
+                        Police Station
+                    </div>
+
+                </div>
+
+
+                <div class="location fire">
+
+                    <div class="marker">
+                        🚒
+                    </div>
+
+                    <div class="location-name">
+                        Fire Station
+                    </div>
+
+                </div>
+
+
+                <div class="location city">
+
+                    <div class="marker">
+                        🏙️
+                    </div>
+
+                    <div class="location-name">
+                        City Center
+                    </div>
+
+                </div>
+
+
+                <div class="location relief">
+
+                    <div class="marker">
+                        🏕️
+                    </div>
+
+                    <div class="location-name">
+                        Relief Camp
+                    </div>
+
+                </div>
+
+
+                <div class="location bus">
+
+                    <div class="marker">
+                        🚌
+                    </div>
+
+                    <div class="location-name">
+                        Bus Stand
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RIGHT SIDE
+             ========================= -->
+
+        <div class="side-panel">
+
+
+            <!-- EMERGENCY MONITOR -->
+
+            <div class="alert-panel">
+
+
+                <div class="alert-title">
+
+                    🚨 EMERGENCY MONITOR
+
+                </div>
+
+
+                <div
+                        class="alert-text"
+                        id="alertText">
+
+                    Checking current emergency
+                    conditions...
+
+                </div>
+
+
+                <button
+                        class="simulate-btn"
+                        onclick="updateEmergencySituation()">
+
+                    🔄 Check Current Situation
+
+                </button>
+
+
+            </div>
+
+
+            <!-- RECOMMENDED ROUTE -->
+
+            <div class="panel route-card">
+
+
+                <h3>
+
+                    🚑 Recommended Rescue Route
+
+                </h3>
+
+
+                <div
+                        class="route-display"
+                        id="routeDisplay">
+
+                    Waiting for route calculation...
+
+                </div>
+
+            </div>
+
+
+            <!-- EMERGENCY RESPONSE -->
+
+            <div class="panel response-card">
+
+
+                <h3>
+
+                    🚨 Emergency Response
+
+                </h3>
+
+
+                <div id="responseStatus">
+
+                    🟢
+                    <strong>
+                        SYSTEM READY
+                    </strong>
+
+                    <br>
+
+                    Checking current road conditions...
+
+                </div>
+
+
+                <div
+                        class="response-action"
+                        id="responseAction">
+
+                    Waiting for emergency
+                    situation analysis...
+
+                </div>
+
+            </div>
+
+
+            <!-- ROUTE PLANNER -->
+
+            <div class="panel controls">
+
+
+                <h3>
+                    Route Planner
+                </h3>
+
+
+                <div class="control-grid">
+
+
+                    <div>
+
+                        <label>
+                            SOURCE
+                        </label>
+
+
+                        <select id="source">
+
+                            <option value="1">
+                                Hospital
+                            </option>
+
+                            <option value="2">
+                                Police Station
+                            </option>
+
+                            <option value="3">
+                                Fire Station
+                            </option>
+
+                            <option value="4">
+                                Relief Camp
+                            </option>
+
+                            <option value="5">
+                                City Center
+                            </option>
+
+                            <option value="6">
+                                Bus Stand
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            DESTINATION
+                        </label>
+
+
+                        <select id="destination">
+
+                            <option value="4">
+                                Relief Camp
+                            </option>
+
+                            <option value="1">
+                                Hospital
+                            </option>
+
+                            <option value="2">
+                                Police Station
+                            </option>
+
+                            <option value="3">
+                                Fire Station
+                            </option>
+
+                            <option value="5">
+                                City Center
+                            </option>
+
+                            <option value="6">
+                                Bus Stand
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <label
+                        style="margin-top:15px;">
+
+                    ALGORITHM
+
+                </label>
+
+
+                <select id="algorithm">
+
+                    <option value="dijkstra">
+                        Dijkstra
+                    </option>
+
+                    <option value="bellman-ford">
+                        Bellman-Ford
+                    </option>
+
+                    <option value="floyd-warshall">
+                        Floyd-Warshall
+                    </option>
+
+                </select>
+
+
+                <button
+                        class="simulate-btn"
+                        onclick="findRoute()">
+
+                    🚑 Calculate Safe Route
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         INCIDENT HISTORY
+         ========================= -->
+
+    <div class="panel history">
+
+
+        <h3>
+            📋 Incident History
+        </h3>
+
+
+        <div id="incidentHistory">
+
+            <div style="color:#71858b;">
+
+                No incidents recorded yet.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    RescueNav Emergency Response System
+
+    <br>
+
+    Java • Spring Boot • Graph Algorithms
+
+</footer>
+
+
+<script>
+
+
+    /* =====================================================
+       ROAD INFORMATION
+       ===================================================== */
+
+
+    const roadMap = {
+
+        "1-5": "road15",
+
+        "1-2": "road12",
+
+        "2-3": "road23",
+
+        "2-5": "road25",
+
+        "3-4": "road34",
+
+        "5-4": "road54",
+
+        "5-6": "road56",
+
+        "6-4": "road64"
+
+    };
+
+
+    /* =====================================================
+       CURRENT BLOCKED ROADS
+       ===================================================== */
+
+
+    let blockedRoads = [];
+
+
+    /* =====================================================
+       REMEMBER CURRENT 10-MINUTE SITUATION
+       ===================================================== */
+
+
+    let currentSituationKey = null;
+
+
+    /* =====================================================
+       POSSIBLE REALISTIC ROAD CONDITIONS
+
+       Each situation represents one possible
+       real-world snapshot of the road network.
+
+       The situation does NOT change every click.
+
+       It changes only when the 10-minute time
+       window changes.
+       ===================================================== */
+
+
+    const situations = [
+
+        {
+            type: "NORMAL CONDITIONS",
+
+            message:
+                "All major roads are currently open. Rescue teams can use the normal network.",
+
+            roads: []
+        },
+
+
+        {
+            type: "MINOR ROAD BLOCKAGE",
+
+            message:
+                "Traffic obstruction detected between City Center and Bus Stand.",
+
+            roads: ["5-6"]
+        },
+
+
+        {
+            type: "MULTIPLE ROAD BLOCKAGES",
+
+            message:
+                "Heavy traffic and emergency activity are affecting multiple roads near the City Center.",
+
+            roads: ["1-5", "5-6"]
+        },
+
+
+        {
+            type: "FLOOD IMPACT",
+
+            message:
+                "Flooding has temporarily closed roads near the Hospital and City Center.",
+
+            roads: ["1-5", "2-5", "5-4"]
+        },
+
+
+        {
+            type: "EMERGENCY RESPONSE",
+
+            message:
+                "Emergency response activity has restricted several connecting roads.",
+
+            roads: ["1-2", "2-3", "5-6"]
+        },
+
+
+        {
+            type: "MAJOR ROAD DISRUPTION",
+
+            message:
+                "Multiple road disruptions detected across the rescue network.",
+
+            roads: ["1-5", "2-3", "3-4", "5-6"]
+        },
+
+
+        {
+            type: "LOCALIZED INCIDENT",
+
+            message:
+                "A road incident has temporarily blocked access between Police Station and City Center.",
+
+            roads: ["2-5"]
+        },
+
+
+        {
+            type: "SEVERE NETWORK DISRUPTION",
+
+            message:
+                "Several emergency routes are temporarily unavailable. Alternative routes are being calculated.",
+
+            roads: ["1-5", "1-2", "2-3", "2-5", "5-6"]
+        }
+
+    ];
+
+
+    /* =====================================================
+       UPDATE BLOCKED COUNT
+       ===================================================== */
+
+
+    function updateBlockedCount() {
+
+
+        document.getElementById(
+            "blockedCount"
+        ).textContent =
+            blockedRoads.length;
+
+
+        const status =
+            document.getElementById(
+                "networkStatus"
+            );
+
+
+        if (blockedRoads.length === 0) {
+
+            status.textContent = "SAFE";
+
+            status.className =
+                "stat-value green";
+
+        }
+
+        else if (blockedRoads.length <= 2) {
+
+            status.textContent = "ALERT";
+
+            status.className =
+                "stat-value yellow";
+
+        }
+
+        else {
+
+            status.textContent = "CRITICAL";
+
+            status.className =
+                "stat-value red";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       VISUALLY BLOCK ROAD
+       ===================================================== */
+
+
+    function setRoadBlocked(
+        roadId,
+        blocked
+    ) {
+
+
+        const road =
+            document.getElementById(
+                roadId
+            );
+
+
+        if (!road) {
+            return;
+        }
+
+
+        if (blocked) {
+
+            road.classList.add(
+                "blocked"
+            );
+
+        }
+
+        else {
+
+            road.classList.remove(
+                "blocked"
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CLEAR ALL ROAD STATES
+       ===================================================== */
+
+
+    function clearRoadStates() {
+
+
+        document
+            .querySelectorAll(".road")
+            .forEach(
+                road => {
+
+                    road.classList.remove(
+                        "blocked"
+                    );
+
+                    road.classList.remove(
+                        "safe-route"
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                ".disaster-marker"
+            )
+            .forEach(
+                marker => {
+
+                    marker.remove();
+
+                }
+            );
+
+    }
+
+
+    /* =====================================================
+       ADD INCIDENT TO HISTORY
+       ===================================================== */
+
+
+    function addIncident(
+        type,
+        message
+    ) {
+
+
+        const history =
+            document.getElementById(
+                "incidentHistory"
+            );
+
+
+        if (
+            history.children.length === 1 &&
+            history.children[0]
+                .textContent
+                .includes(
+                    "No incidents"
+                )
+        ) {
+
+            history.innerHTML = "";
+
+        }
+
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+
+        item.className =
+            "incident";
+
+
+        item.innerHTML = `
+
+            <strong>
+                ${type}
+            </strong>
+
+            <br>
+
+            <span>
+                ${message}
+            </span>
+
+            <br>
+
+            <small>
+                ${new Date()
+                    .toLocaleTimeString()}
+            </small>
+
+        `;
+
+
+        history.prepend(item);
+
+    }
+
+
+    /* =====================================================
+       CALCULATE 10-MINUTE TIME WINDOW
+       ===================================================== */
+
+
+    function getSituationKey() {
+
+
+        const now =
+            new Date();
+
+
+        const year =
+            now.getFullYear();
+
+
+        const month =
+            now.getMonth();
+
+
+        const day =
+            now.getDate();
+
+
+        const hour =
+            now.getHours();
+
+
+        const minute =
+            now.getMinutes();
+
+
+        /*
+         * Every 10 minutes creates
+         * one stable time window.
+         */
+
+        const tenMinuteBlock =
+            Math.floor(
+                minute / 10
+            );
+
+
+        return (
+
+            year +
+            "-" +
+            month +
+            "-" +
+            day +
+            "-" +
+            hour +
+            "-" +
+            tenMinuteBlock
+
+        );
+
+    }
+
+
+    /* =====================================================
+       SELECT SITUATION FOR CURRENT TIME WINDOW
+       ===================================================== */
+
+
+    function getCurrentSituation() {
+
+
+        const now =
+            new Date();
+
+
+        /*
+         * Use the current date and
+         * 10-minute block to select
+         * a deterministic situation.
+
+         * This means:
+         *
+         * 10:00 - 10:09
+         * = same situation
+         *
+         * 10:10 - 10:19
+         * = possibly different situation
+         *
+         * Clicking repeatedly does NOT
+         * keep increasing blocked roads.
+         */
+
+
+        const timeNumber =
+
+            now.getFullYear() +
+            now.getMonth() +
+            now.getDate() +
+            now.getHours() +
+            Math.floor(
+                now.getMinutes() / 10
+            );
+
+
+        const index =
+            Math.abs(
+                timeNumber
+            ) %
+            situations.length;
+
+
+        return situations[index];
+
+    }
+
+
+    /* =====================================================
+       UPDATE CURRENT EMERGENCY SITUATION
+       ===================================================== */
+
+
+    async function updateEmergencySituation() {
+
+
+        const situationKey =
+            getSituationKey();
+
+
+        /*
+         * If the situation has already
+         * been checked during the current
+         * 10-minute window, do NOT create
+         * another incident.
+         */
+
+
+        if (
+            currentSituationKey ===
+            situationKey
+        ) {
+
+            document.getElementById(
+                "alertText"
+            ).innerHTML = `
+
+                🕒 <strong>
+                    CURRENT SITUATION
+                </strong>
+
+                <br><br>
+
+                The current road conditions
+                have not changed.
+
+                <br><br>
+
+                🛣️
+                ${blockedRoads.length}
+                road(s) currently blocked.
+
+                <br><br>
+
+                ⏱️
+                Situation is monitored
+                in 10-minute intervals.
+
+            `;
+
+
+            await findRoute();
+
+            return;
+
+        }
+
+
+        /*
+         * This is a NEW 10-minute window.
+         */
+
+        currentSituationKey =
+            situationKey;
+
+
+        const situation =
+            getCurrentSituation();
+
+
+        /*
+         * Replace the previous situation.
+         *
+         * IMPORTANT:
+         * We are NOT adding roads.
+         *
+         * We are replacing the complete
+         * road condition with the new
+         * current situation.
+         */
+
+
+        blockedRoads =
+            [...situation.roads];
+
+
+        clearRoadStates();
+
+
+        /*
+         * Show blocked roads on map.
+         */
+
+
+        blockedRoads.forEach(
+            roadKey => {
+
+
+                const roadId =
+                    roadMap[roadKey];
+
+
+                if (roadId) {
+
+                    setRoadBlocked(
+                        roadId,
+                        true
+                    );
+
+                }
+
+            }
+        );
+
+
+        updateBlockedCount();
+
+
+        /*
+         * Determine next 10-minute
+         * check time.
+         */
+
+
+        const now =
+            new Date();
+
+
+        const nextCheck =
+            new Date(
+                now.getTime() +
+                (
+                    10 -
+                    (
+                        now.getMinutes() % 10
+                    )
+                ) *
+                60 *
+                1000
+            );
+
+
+        /*
+         * Emergency monitor text.
+         */
+
+
+        if (
+            blockedRoads.length === 0
+        ) {
+
+
+            document.getElementById(
+                "alertText"
+            ).innerHTML = `
+
+                🟢 <strong>
+                    NETWORK NORMAL
+                </strong>
+
+                <br><br>
+
+                ${situation.message}
+
+                <br><br>
+
+                🛣️
+                0 roads are currently blocked.
+
+                <br><br>
+
+                🕒 Next condition check:
+                ${nextCheck.toLocaleTimeString()}
+
+            `;
+
+
+            document.getElementById(
+                "responseStatus"
+            ).innerHTML = `
+
+                🟢
+                <strong>
+                    SYSTEM READY
+                </strong>
+
+                <br>
+
+                No active road emergency detected.
+
+            `;
+
+
+            document.getElementById(
+                "responseAction"
+            ).innerHTML = `
+
+                🟢
+                <strong>
+                    Action:
+                </strong>
+
+                Normal rescue routes available.
+
+                <br>
+
+                🛣️
+                All connected roads are currently open.
+
+            `;
+
+        }
+
+        else {
+
+
+            document.getElementById(
+                "alertText"
+            ).innerHTML = `
+
+                🔴 <strong>
+                    ${situation.type}
+                </strong>
+
+                <br><br>
+
+                ${situation.message}
+
+                <br><br>
+
+                🚧
+                <strong>
+                    ${blockedRoads.length}
+                    road(s) currently blocked.
+                </strong>
+
+                <br><br>
+
+                🕒 Next condition check:
+                ${nextCheck.toLocaleTimeString()}
+
+            `;
+
+
+            document.getElementById(
+                "responseStatus"
+            ).innerHTML = `
+
+                🔴
+                <strong>
+                    INCIDENT DETECTED
+                </strong>
+
+                <br>
+
+                ${situation.type}
+
+            `;
+
+
+            document.getElementById(
+                "responseAction"
+            ).innerHTML = `
+
+                🚑
+                <strong>
+                    Action:
+                </strong>
+
+                Calculate alternative rescue route.
+
+                <br>
+
+                🚧
+                <strong>
+                    Affected Roads:
+                </strong>
+
+                ${blockedRoads.length}
+
+                <br>
+
+                🟢
+                <strong>
+                    Response:
+                </strong>
+
+                Finding safest available route.
+
+            `;
+
+        }
+
+
+        /*
+         * Record only the new situation.
+         */
+
+
+        addIncident(
+            situation.type,
+            situation.message +
+            " " +
+            blockedRoads.length +
+            " road(s) blocked."
+        );
+
+
+        /*
+         * Ask Spring Boot to calculate
+         * the route while avoiding the
+         * current blocked roads.
+         */
+
+
+        await findRoute();
+
+    }
+
+
+    /* =====================================================
+       FIND ROUTE
+       ===================================================== */
+
+
+    async function findRoute() {
+
+
+        const source =
+            document.getElementById(
+                "source"
+            ).value;
+
+
+        const destination =
+            document.getElementById(
+                "destination"
+            ).value;
+
+
+        const algorithm =
+            document.getElementById(
+                "algorithm"
+            ).value;
+
+
+        /*
+         * Build backend URL.
+         */
+
+
+        let url =
+
+            `/api/route` +
+            `?source=${source}` +
+            `&destination=${destination}` +
+            `&algorithm=${algorithm}`;
+
+
+        /*
+         * Send EVERY currently blocked road
+         * to Spring Boot.
+         */
+
+
+        blockedRoads.forEach(
+            road => {
+
+                url +=
+                    `&blockedRoads=${encodeURIComponent(road)}`;
+
+            }
+        );
+
+
+        try {
+
+
+            const response =
+                await fetch(url);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Route calculation failed"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            /*
+             * Remove previous
+             * safe-route highlights.
+             */
+
+
+            document
+                .querySelectorAll(".road")
+                .forEach(
+                    road => {
+
+                        road.classList.remove(
+                            "safe-route"
+                        );
+
+                    }
+                );
+
+
+            /*
+             * No route available.
+             */
+
+
+            if (
+                !data.route ||
+                data.route.length === 0
+            ) {
+
+
+                document.getElementById(
+                    "routeDisplay"
+                ).innerHTML = `
+
+                    ❌
+                    <strong>
+                        No safe route available.
+                    </strong>
+
+                    <br><br>
+
+                    The current road
+                    conditions prevent
+                    a safe connection between
+                    the selected locations.
+
+                `;
+
+
+                document.getElementById(
+                    "responseAction"
+                ).innerHTML = `
+
+                    🔴
+                    <strong>
+                        Action:
+                    </strong>
+
+                    No available rescue route.
+
+                    <br>
+
+                    Emergency team should
+                    wait for road conditions
+                    to improve or use another
+                    response point.
+
+                `;
+
+
+                return;
+
+            }
+
+
+            /*
+             * Highlight safe route.
+             */
+
+
+            highlightSafeRoute(
+                data.route
+            );
+
+
+            /*
+             * Display calculated route.
+             */
+
+
+            document.getElementById(
+                "routeDisplay"
+            ).innerHTML = `
+
+                <strong>
+                    ${data.source}
+                </strong>
+
+                →
+
+                <strong>
+                    ${data.destination}
+                </strong>
+
+                <br><br>
+
+                🧠
+                <strong>
+                    Algorithm:
+                </strong>
+
+                ${data.algorithm}
+
+                <br>
+
+                🛣️
+                <strong>
+                    Route:
+                </strong>
+
+                ${data.route.join(
+                    " → "
+                )}
+
+                <br><br>
+
+                🟢
+                ${data.message}
+
+                ${
+                    blockedRoads.length > 0
+                    ?
+                    `
+                    <br><br>
+
+                    🚧
+                    Route calculated while
+                    avoiding
+                    ${blockedRoads.length}
+                    blocked road(s).
+                    `
+                    :
+                    ""
+                }
+
+            `;
+
+        }
+
+
+        catch (error) {
+
+
+            document.getElementById(
+                "routeDisplay"
+            ).innerHTML = `
+
+                ❌
+                <strong>
+                    Unable to connect
+                    to rescue navigation system.
+                </strong>
+
+                <br><br>
+
+                Make sure your
+                Spring Boot backend
+                is running.
+
+            `;
+
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    /* =====================================================
+       HIGHLIGHT SAFE ROUTE
+       ===================================================== */
+
+
+    function highlightSafeRoute(
+        route
+    ) {
+
+
+        document
+            .querySelectorAll(".road")
+            .forEach(
+                road => {
+
+                    road.classList.remove(
+                        "safe-route"
+                    );
+
+                }
+            );
+
+
+        for (
+            let i = 0;
+            i < route.length - 1;
+            i++
+        ) {
+
+
+            const key =
+                route[i] +
+                "-" +
+                route[i + 1];
+
+
+            const reverseKey =
+                route[i + 1] +
+                "-" +
+                route[i];
+
+
+            let roadId =
+                roadMap[key];
+
+
+            if (!roadId) {
+
+                roadId =
+                    roadMap[reverseKey];
+
+            }
+
+
+            if (roadId) {
+
+
+                const road =
+                    document.getElementById(
+                        roadId
+                    );
+
+
+                if (road) {
+
+
+                    /*
+                     * Never highlight a
+                     * blocked road as safe.
+                     */
+
+
+                    if (
+                        !blockedRoads.includes(
+                            key
+                        ) &&
+                        !blockedRoads.includes(
+                            reverseKey
+                        )
+                    ) {
+
+                        road.classList.add(
+                            "safe-route"
+                        );
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       INITIAL PAGE LOAD
+       ===================================================== */
+
+
+    window.onload = async function() {
+
+
+        /*
+         * Check the actual current
+         * simulated network situation.
+         */
+
+
+        await updateEmergencySituation();
+
+
+    };
+
+
+    /* =====================================================
+       ROUTE RECALCULATION WHEN USER
+       CHANGES SOURCE / DESTINATION
+       ===================================================== */
+
+
+    document.getElementById(
+        "source"
+    ).addEventListener(
+        "change",
+        findRoute
+    );
+
+
+    document.getElementById(
+        "destination"
+    ).addEventListener(
+        "change",
+        findRoute
+    );
+
+
+    document.getElementById(
+        "algorithm"
+    ).addEventListener(
+        "change",
+        findRoute
+    );
+
+</script>
+
+
+</body>
+
+</html>
+
